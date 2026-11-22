@@ -7,8 +7,29 @@ var App = {
     if (note_form) {
       var content = document.getElementById('note-content');
       var count = document.getElementById('character-count');
+      var cursor_position = document.getElementById('cursor-position');
       var update_count = function () { count.textContent = content.value.length + ' karakter'; };
+      var update_position = function () {
+        var offset = content.selectionDirection === 'backward' ? content.selectionStart : content.selectionEnd;
+        var preceding_text = content.value.slice(0, offset);
+        var line = 1;
+        var line_start = 0;
+        for (var newline = preceding_text.indexOf('\n'); newline !== -1; newline = preceding_text.indexOf('\n', line_start)) {
+          line++;
+          line_start = newline + 1;
+        }
+        var column = Array.from(preceding_text.slice(line_start)).length + 1;
+        var position_text = line + '. sor, ' + column + '. oszlop';
+        if (cursor_position.textContent !== position_text) { cursor_position.textContent = position_text; }
+      };
       update_count();
+      update_position();
+      ['input', 'focus', 'click', 'keyup', 'select', 'selectionchange'].forEach(function (event_name) {
+        content.addEventListener(event_name, update_position);
+      });
+      document.addEventListener('selectionchange', function () {
+        if (document.activeElement === content) { update_position(); }
+      });
       note_form.addEventListener('input', function () {
         dirty = true;
         document.getElementById('save-status').textContent = 'Nem mentett módosítások';

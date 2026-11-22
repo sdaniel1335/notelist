@@ -30,7 +30,7 @@ label { display: block; font-size: 13px; color: #596575; margin-bottom: 5px; }
 input, select { font: inherit; border: 1px solid #ccd2db; border-radius: 5px; padding: 9px 12px; background: white; color: inherit; width: 100%; }
 input:focus, select:focus, textarea:focus { outline: 2px solid #2782cf; outline-offset: -2px; }
 textarea { display: block; width: 100%; min-height: 60vh; resize: vertical; border: 0; padding: 24px; font: 15px/1.7 Consolas, "Courier New", monospace; color: #20242b; tab-size: 4; }
-.editor-status { display: flex; justify-content: space-between; padding: 8px 18px; font-size: 12px; color: #68707c; background: #fafbfd; border-top: 1px solid #e1e5eb; }
+.editor-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 18px; font-size: 12px; color: #68707c; background: #fafbfd; border-top: 1px solid #e1e5eb; }
 .delete-form { margin-top: 20px; text-align: right; }
 .login-card { max-width: 400px; padding: 28px; margin: 50px auto; }
 .login-card h1 { margin-bottom: 24px; }
