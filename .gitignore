@@ -1,4 +1,6 @@
 .idea/
+.deploy.ini
+
 /vendor/
 private_html/app/config/db.php
 private_html/log/*
