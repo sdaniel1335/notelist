@@ -11,4 +11,4 @@
   </section>
 <?php } ?>
 </div>
-<?php if (!$has_notes) { ?><div class="empty-state"><h2>Még nincs jegyzeted.</h2><p>Hozz létre egyet a B, P vagy W listában.</p></div><?php } ?>
+<?php if (!$has_notes) { ?><div class="empty-state"><h2>Még nincs jegyzeted.</h2><p>Hozz létre egyet valamelyik listában.</p></div><?php } ?>
