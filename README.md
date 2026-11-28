@@ -1,6 +1,6 @@
 # Notelist
 
-Lightweight plaintext note manager built on [VC Framework](https://github.com/dsoos1290/vcframework) for PHP 5.3 and newer.
+Lightweight plaintext note manager built on [VC Framework](https://github.com/sdaniel1335/vcframework) for PHP 5.3 and newer.
 
 Notelist manages per-user notes in a simple, Notepad-style editor, with named lists and shared login alongside Lifelist, Playlist and Todolist.
 
