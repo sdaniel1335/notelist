@@ -8,7 +8,7 @@ class pages extends App
     $stmt->bind_param('i', $user_id);
     $stmt->execute();
     $stmt->bind_result($id, $list_key, $note_title);
-    $groups = array('B' => array(), 'P' => array(), 'W' => array());
+    $groups = array_fill_keys(explode(',', NOTELIST_GROUPS), array());
     while ($stmt->fetch()) {
       if (isset($groups[$list_key])) { $groups[$list_key][] = array('id' => $id, 'title' => $note_title); }
     }
@@ -31,7 +31,8 @@ class pages extends App
   public function edit()
   {
     $id = isset($_GET['id']) && is_string($_GET['id']) ? (int) $_GET['id'] : 0;
-    $list_key = isset($_GET['list']) && in_array($_GET['list'], array('B', 'P', 'W'), true) ? $_GET['list'] : 'B';
+    $groups = explode(',', NOTELIST_GROUPS);
+    $list_key = isset($_GET['list']) && in_array($_GET['list'], $groups, true) ? $_GET['list'] : $groups[0];
     $note = $id ? $this->find_note($id) : array('id' => 0, 'list_key' => $list_key, 'title' => '', 'content' => '');
     $this->set(array('title' => $id ? $note['title'] : 'Új jegyzet', 'note' => $note, 'error' => ''));
     $this->render('pages/edit');
@@ -44,9 +45,9 @@ class pages extends App
     $note_title = trim($this->post_text('title'));
     $list_key = $this->post_text('list_key');
     $content = $this->post_text('content');
-    if ($note_title === '' || strlen($note_title) > 255 || strlen($content) > 1048576 || !in_array($list_key, array('B', 'P', 'W'), true)) {
+    if ($note_title === '' || strlen($note_title) > 255 || strlen($content) > 1048576 || !in_array($list_key, explode(',', NOTELIST_GROUPS), true)) {
       header('HTTP/1.1 422 Unprocessable Entity');
-      $this->set(array('title' => 'Jegyzet', 'note' => array('id' => $id, 'title' => $note_title, 'list_key' => $list_key, 'content' => $content), 'error' => 'Adj meg egy címet (legfeljebb 255 bájt), B/P/W listát és legfeljebb 1 MiB szöveget.'));
+      $this->set(array('title' => 'Jegyzet', 'note' => array('id' => $id, 'title' => $note_title, 'list_key' => $list_key, 'content' => $content), 'error' => 'Adj meg egy címet (legfeljebb 255 bájt), érvényes listát és legfeljebb 1 MiB szöveget.'));
       $this->render('pages/edit');
       return;
     }
