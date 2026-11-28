@@ -6,7 +6,7 @@
     <input type="hidden" name="id" value="<?php echo (int) $note['id']; ?>">
     <div class="editor-toolbar">
       <div class="title-field"><label for="note-title">Cím / átnevezés</label><input id="note-title" name="title" value="<?php echo note_html($note['title']); ?>" maxlength="255" required placeholder="Névtelen jegyzet" <?php echo $note['id'] ? '' : 'autofocus'; ?>></div>
-      <div><label for="list-key">Lista</label><select id="list-key" name="list_key"><?php foreach (array('B', 'P', 'W') as $list_key) { ?><option value="<?php echo $list_key; ?>" <?php echo $note['list_key'] === $list_key ? 'selected' : ''; ?>><?php echo $list_key; ?></option><?php } ?></select></div>
+      <div><label for="list-key">Lista</label><select id="list-key" name="list_key"><?php foreach (explode(',', NOTELIST_GROUPS) as $list_key) { ?><option value="<?php echo note_html($list_key); ?>" <?php echo $note['list_key'] === $list_key ? 'selected' : ''; ?>><?php echo note_html($list_key); ?></option><?php } ?></select></div>
       <button class="primary" type="submit">Mentés</button>
     </div>
     <label class="sr-only" for="note-content">Jegyzet szövege</label>
