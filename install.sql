@@ -11,7 +11,7 @@ INSERT IGNORE INTO `users` (`username`,`password_hash`) VALUES ('admin','$2y$12$
 CREATE TABLE IF NOT EXISTS `notes` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `user_id` int UNSIGNED NOT NULL,
-  `list_key` enum('B','P','W') NOT NULL,
+  `list_key` varchar(32) NOT NULL,
   `title` varchar(255) NOT NULL,
   `content` mediumtext NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
