@@ -10,7 +10,7 @@
       <button class="primary" type="submit">Mentés</button>
     </div>
     <label class="sr-only" for="note-content">Jegyzet szövege</label>
-    <textarea id="note-content" name="content" spellcheck="false" placeholder="Írj ide…"><?php echo note_html($note['content']); ?></textarea>
+    <textarea wrap="off" id="note-content" name="content" spellcheck="false" placeholder="Írj ide…"><?php echo note_html($note['content']); ?></textarea>
     <div class="editor-status"><span>Egyszerű szöveg</span> <span id="cursor-position"></span> <span id="character-count"></span></div>
   </form>
 </section>
