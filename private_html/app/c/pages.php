@@ -60,9 +60,10 @@ class pages extends App
       $stmt->bind_param('isss', $user_id, $list_key, $note_title, $content);
     }
     $stmt->execute();
+    if (!$id) { $id = (int) $this->db->insert_id; }
     $stmt->close();
     $this->flash('success', 'Jegyzet mentve.');
-    $this->redirect('/');
+    $this->redirect('/note?id=' . $id);
   }
   public function delete()
   {
