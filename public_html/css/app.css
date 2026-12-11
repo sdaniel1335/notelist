@@ -15,7 +15,8 @@ button:hover, .button:hover { filter: brightness(.96); text-decoration: none; }
 .primary { background: #176ab5; border-color: #176ab5; color: white; }
 .danger { color: #b32424; }
 .page-heading, .list-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
-.note-lists { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 24px; align-items: start; }
+.note-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, (100% - 48px) / 3)), 1fr)); gap: 24px; align-items: start; }
+.note-list-full { grid-column: 1 / -1; }
 .note-list, .notepad, .login-card { background: white; border: 1px solid #dce1e7; border-radius: 9px; box-shadow: 0 3px 12px #24385208; overflow: hidden; }
 .list-heading { padding: 18px 20px; margin: 0; border-bottom: 1px solid #edf0f4; }
 small { font-size: 13px; color: #7b8592; margin-left: 8px; }

@@ -18,3 +18,6 @@ CREATE TABLE IF NOT EXISTS `notes` (
   KEY `user_list` (`user_id`, `list_key`),
   CONSTRAINT `fk_notes_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Update existing installations that still use ENUM for note categories.
+ALTER TABLE `notes` MODIFY COLUMN `list_key` varchar(32) NOT NULL;
